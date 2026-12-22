@@ -1,0 +1,9 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Driving School Local" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="com.vinhtho.drivingschool.DrivingSchoolApplication" />
+    <module name="driving-school" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <envs><env name="SPRING_PROFILES_ACTIVE" value="local" /></envs>
+    <method v="2"><option name="Make" enabled="true" /></method>
+  </configuration>
+</component>

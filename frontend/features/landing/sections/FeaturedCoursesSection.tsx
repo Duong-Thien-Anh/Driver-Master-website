@@ -14,7 +14,7 @@ export function FeaturedCoursesSection({ courses }: { courses: Course[] }) {
           <a className="inline-flex items-center gap-2 whitespace-nowrap rounded-[13px] border-2 border-[#14284b] bg-white px-[14px] py-[10px] font-[800] text-[13px] text-[#14284b] shadow-[3px_4px_0_#14284b] transition-colors hover:bg-[#ffc93c]" href="/khoa-hoc">Tất cả khóa học <span aria-hidden="true">↗</span></a>
         </div>
         <div className="grid grid-cols-3 gap-[22px] max-[900px]:grid-cols-2 max-[620px]:grid-cols-1 max-[620px]:gap-[18px]">
-          {courses.map((course, index) => <ScrollReveal delay={index * 100} key={course.code}>
+          {courses.map((course, index) => <ScrollReveal delay={index * 100} key={course.id}>
               <CourseCard course={course} />
             </ScrollReveal>)}
         </div>

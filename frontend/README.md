@@ -3,6 +3,8 @@
 Landing page for the SGAT driving academy, built with the Next.js App Router.
 Run the commands below from the `frontend/` directory.
 
+Start the [Spring Boot backend](../backend/driving-school/README.md) before opening the course pages.
+
 ## Run locally
 
 ```bash
@@ -40,14 +42,13 @@ npm may report peer warnings. Lint, typecheck, build, and an `npm ci --dry-run` 
 - `server/courses/` — course types and server-side course service.
 - `server/inquiries/` — inquiry validation and optional webhook delivery.
 - `app/api/courses/` — JSON API route backed by the courses service.
-- `app/api/inquiries/` — registration endpoint; configure `LEAD_WEBHOOK_URL` to forward submissions.
+- `app/api/inquiries/` — general refresher inquiry endpoint; configure `LEAD_WEBHOOK_URL` to forward submissions.
 
-Course names, vehicle descriptions, tuition amounts (VND), and training location live in
-`features/courses/data/course-catalog.ts`. Course cards, both tuition lists, registration
-choices, and the courses API use this catalog. `server/courses/` exposes the server-side
-course service. Copy `.env.example` and set `LEAD_WEBHOOK_URL` to enable inquiry delivery.
-
-The sibling `backend/` directory is intentionally empty and reserved for a future Java backend. Current API handlers run inside this Next.js application.
+Course names, prices, descriptions, and IDs come from the backend. Vehicle illustrations and
+display details are configured in `features/courses/data/course-catalog.ts`. Configure
+`NEXT_PUBLIC_BACKEND_API_URL` for the browser and optionally `BACKEND_API_URL` for server-side
+reads. Both default to `http://localhost:8080/api/v1`. The optional `LEAD_WEBHOOK_URL` handles
+the general refresher inquiry.
 
 ## Editing page sections
 

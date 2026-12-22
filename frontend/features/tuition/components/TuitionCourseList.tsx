@@ -1,13 +1,15 @@
 import Link from "next/link";
-import { courseCatalog, formatTuition } from "@/features/courses/data/course-catalog";
+import { formatTuition } from "@/features/courses/data/course-catalog";
 
 const badgeStyles = { blue: "bg-[#cfe8ff]", cyan: "bg-[#5ed3a8]", violet: "bg-[#e3d7ff]" };
 
-export function TuitionCourseList({ href }: { href: string }) {
+import { getCourses } from "@/server/courses/course-service";
+
+export async function TuitionCourseList({ href }: { href: string }) {
   return (
     <div>
-      {courseCatalog.map((course) => (
-        <div className="flex items-start gap-3 border-t-[1.5px] border-dashed border-[#8296b4] py-4 max-[520px]:gap-2" key={course.code}>
+      {(await getCourses()).map((course) => (
+        <div className="flex items-start gap-3 border-t-[1.5px] border-dashed border-[#8296b4] py-4 max-[520px]:gap-2" key={course.id}>
           <span className={`grid min-h-10 w-14 shrink-0 place-items-center rounded-[13px] border-2 border-[#14284b] px-1 shadow-[2px_3px_0_#14284b] font-display text-xs font-extrabold ${badgeStyles[course.accent]}`}>{course.code}</span>
           <div className="grid min-w-0 flex-1 gap-1">
             <strong className="font-sans text-sm leading-snug font-extrabold">{course.title}</strong>

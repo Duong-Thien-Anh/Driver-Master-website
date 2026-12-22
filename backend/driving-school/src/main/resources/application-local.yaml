@@ -1,0 +1,12 @@
+spring:
+  config:
+    import: optional:file:.env.local[.properties]
+  jpa:
+    show-sql: true
+  flyway:
+    locations: classpath:db/migration,classpath:db/local
+server:
+  address: 127.0.0.1
+logging:
+  file:
+    name: target/logs/backend-local.log

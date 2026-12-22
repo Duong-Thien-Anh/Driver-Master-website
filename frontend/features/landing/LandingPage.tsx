@@ -18,7 +18,7 @@ export function LandingPage({ courses }: { courses: Course[] }) {
           <TuitionPreview />
         </ScrollReveal>
         <ScrollReveal delay={80}>
-          <RegistrationForm />
+          <RegistrationForm courses={courses} />
         </ScrollReveal>
         <ScrollReveal delay={80}>
           <SiteFooter />

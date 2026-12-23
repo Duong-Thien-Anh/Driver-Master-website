@@ -64,3 +64,10 @@ Edit section content and Tailwind classes in its section component. Reorder sect
 the corresponding `*Page.tsx`. Keep section-specific lists beside their section and reuse
 existing components for the homepage hero, tuition preview, registration form, and footer.
 Preserve anchor IDs and scroll reveal wrappers when moving sections.
+
+## API URL by environment
+
+- `npm run dev` uses `.env.local` and connects to the IntelliJ backend on port 8081.
+- `npm run build` and `npm run start` use `.env.production.local`, which takes precedence over `.env.local` and connects to port 8080.
+
+For a remote deployment, set `NEXT_PUBLIC_BACKEND_API_URL` to the public API URL before building. This value is embedded in the browser bundle. Set `BACKEND_API_URL` only when the Next.js server needs a separate API address.

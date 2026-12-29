@@ -49,8 +49,8 @@ jobs:
           file: backend/driving-school/Dockerfile
           push: true
           tags: |
-            ${{ vars.DOCKERHUB_USERNAME }}/driving-school-api:latest
-            ${{ vars.DOCKERHUB_USERNAME }}/driving-school-api:${{ github.sha }}
+            ${{ vars.DOCKERHUB_USERNAME }}/driving-school-backend:latest
+            ${{ vars.DOCKERHUB_USERNAME }}/driving-school-backend:${{ github.sha }}
 
       - name: Trigger Render deployment
         env:

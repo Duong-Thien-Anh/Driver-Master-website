@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { employer } from "@/shared/seo";
 
 const photos = [
   {
@@ -33,7 +34,9 @@ export function AboutGallerySection({ showAboutLink = false, featureTeacher = fa
           <div className="flex flex-col justify-center p-10 max-[680px]:p-6">
             <span className="font-sans text-xs font-extrabold tracking-[.12em] text-[#1d5fe0]">NGƯỜI ĐỒNG HÀNH CÙNG BẠN</span>
             <h2 className="mt-3 font-display text-[clamp(32px,4vw,48px)] leading-[1.08] font-extrabold">Thầy Ngô Trung Vĩnh Thọ</h2>
-            <p className="mt-4 font-sans text-base leading-[1.7] font-semibold text-[#344664]">Người trực tiếp hướng dẫn học lái xe, đồng hành cùng học viên từ những thao tác đầu tiên đến lúc tự tin thực hành trên sân tập.</p>
+            <p className="mt-4 font-sans text-base leading-[1.7] font-semibold text-[#344664]">
+              Thầy hiện công tác tại <strong>{employer}</strong>. Thầy trực tiếp hướng dẫn học viên từ những thao tác đầu tiên đến khi tự tin lái xe trên sân tập.
+            </p>
             <Link href="/ve-chung-toi" className="mt-6 inline-flex w-fit items-center gap-2 rounded-[13px] border-2 border-[#14284b] bg-[#ffc93c] px-4 py-3 font-sans text-sm font-extrabold shadow-[3px_4px_0_#14284b] transition-colors hover:bg-[#ffe089]">Tìm hiểu thêm <span aria-hidden="true">↗</span></Link>
           </div>
         </div>

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { trainingLocation } from "@/features/courses/data/course-catalog";
+import { admissionsOffice, trainingLocation } from "@/features/courses/data/course-catalog";
 
 export const origin = new URL(process.env.SITE_URL || "http://localhost:3000").origin;
 export const instructor = "Ngô Trung Vĩnh Thọ";
+export const employer = "Công ty Cổ phần Đạt Phúc";
 export const phone = process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim();
 
 export const pages = {
@@ -19,7 +20,7 @@ export const pages = {
   "/hoc-phi": {
     name: "Học phí",
     title: "Học phí lái xe A1, A, B và C1 tại Vũng Tàu",
-    description: "Tìm hiểu học phí học lái xe tại Vũng Tàu, các khoản cần xác nhận trước khi đăng ký và cách liên hệ để hỏi lịch khai giảng.",
+    description: `Xem học phí lái xe và lịch khai giảng. Đăng ký trực tiếp tại văn phòng tuyển sinh ở ${admissionsOffice}.`,
   },
   "/lo-trinh": {
     name: "Lộ trình học",
@@ -29,7 +30,7 @@ export const pages = {
   "/ve-chung-toi": {
     name: "Về chúng tôi",
     title: `Thầy ${instructor} | Dạy lái xe tại Vũng Tàu`,
-    description: `Gặp thầy ${instructor} và xem hình ảnh xe tập lái, sân thực hành ô tô và xe máy tại ${trainingLocation}.`,
+    description: `Thầy ${instructor} hiện công tác tại ${employer}. Xem hình ảnh xe tập lái và sân thực hành tại ${trainingLocation}.`,
   },
 };
 

@@ -10,7 +10,8 @@ export type Course = {
   accent: "blue" | "cyan" | "violet";
 };
 
-export const trainingLocation = "Phường Phước Thắng, Vũng Tàu";
+export const trainingLocation = "1772V đường Võ Nguyên Giáp, Phước Thắng, TP Vũng Tàu";
+export const admissionsOffice = "LK10 Hàng Điều 1, Khu Khang Linh, Rạch Dừa, TP Vũng Tàu";
 
 export const coursePresentation: Pick<Course, "code" | "category" | "vehicle" | "features" | "accent">[] = [
   {

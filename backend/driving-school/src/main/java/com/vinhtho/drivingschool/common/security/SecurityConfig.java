@@ -55,6 +55,7 @@ public class SecurityConfig {
         return http.csrf(c -> c.disable()).cors(c -> c.configurationSource(origins))
             .sessionManagement(c -> c.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(c -> c.dispatcherTypeMatchers(jakarta.servlet.DispatcherType.ERROR).permitAll()
+                    .requestMatchers("/actuator/health").permitAll()
                 .requestMatchers(HttpMethod.GET,"/swagger-ui.html","/swagger-ui/**","/v3/api-docs","/v3/api-docs/**","/v3/api-docs.yaml").permitAll()
                 .requestMatchers(HttpMethod.GET,"/actuator/health","/api/v1/courses","/api/v1/courses/*",
                     "/api/v1/class-sessions","/api/v1/posts","/api/v1/posts/*").permitAll()

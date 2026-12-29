@@ -3,7 +3,7 @@ import { admissionsOffice, trainingLocation } from "@/features/courses/data/cour
 
 export const origin = new URL(process.env.SITE_URL || "http://localhost:3000").origin;
 export const instructor = "Ngô Trung Vĩnh Thọ";
-export const employer = "Công ty Cổ phần Đạt Phúc";
+export const employer = "Trung tâm Đào tạo và Sát hạch lái xe tỉnh Bà Rịa – Vũng Tàu  là đơn vị trực thuộc Công ty Cổ phần Đạt Phúc";
 export const phone = process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim();
 
 export const pages = {

@@ -7,6 +7,7 @@ import { ScrollReveal } from "@/shared/components/ScrollReveal";
 import { LandingHeroSection } from "./sections/LandingHeroSection";
 import { SloganSection } from "./sections/SloganSection";
 import { FeaturedCoursesSection } from "./sections/FeaturedCoursesSection";
+import { FlyerSection } from "./sections/FlyerSection";
 import { AboutGallerySection } from "@/features/about/sections/AboutGallerySection";
 import { WorkplaceSection } from "@/features/about/sections/WorkplaceSection";
 
@@ -28,6 +29,7 @@ export function LandingPage({ courses }: { courses: Course[] }) {
         <ScrollReveal delay={80}>
           <RegistrationForm courses={courses} />
         </ScrollReveal>
+        <FlyerSection />
         <ScrollReveal delay={80}>
           <SiteFooter />
         </ScrollReveal>

@@ -15,7 +15,7 @@ const iconStyles: Record<Course["accent"], string> = {
 
 export function CourseCard({ course }: { course: Course }) {
   return (
-    <article className={`relative flex min-h-[350px] min-w-0 flex-col overflow-hidden rounded-[23px] border-[2.5px] border-[#14284b] bg-white p-[23px] text-[#14284b] shadow-[6px_7px_0_#14284b] before:absolute before:-top-[58px] before:-right-12 before:z-0 before:size-[145px] before:rounded-full before:border-[2.5px] before:border-[#14284b] before:content-[''] max-[620px]:min-h-0 max-[620px]:p-[18px] max-[620px]:shadow-[4px_5px_0_#14284b] ${accentStyles[course.accent]}`}>
+    <article className={`relative flex h-[560px] min-w-0 flex-col overflow-hidden rounded-[23px] border-[2.5px] border-[#14284b] bg-white p-[23px] text-[#14284b] shadow-[6px_7px_0_#14284b] before:absolute before:-top-[58px] before:-right-12 before:z-0 before:size-[145px] before:rounded-full before:border-[2.5px] before:border-[#14284b] before:content-[''] max-[620px]:p-[18px] max-[620px]:shadow-[4px_5px_0_#14284b] ${accentStyles[course.accent]}`}>
       <div className="relative z-[1] flex items-center justify-between"><span className="rounded-full border-2 border-[#14284b] bg-[#fff8ec] px-[9px] py-[5px] font-sans text-xs font-extrabold">{course.category}</span></div>
       <div className={`relative z-[1] my-[22px] mb-[14px] grid min-h-[51px] min-w-[64px] w-fit px-2 place-items-center rounded-2xl border-[2.5px] border-[#14284b] shadow-[3px_4px_0_#14284b] font-['Baloo_2',var(--font-display),sans-serif] text-[17px] font-extrabold ${iconStyles[course.accent]}`} aria-hidden="true">{course.code}</div>
       <h3 className="relative z-[1] mb-[7px] font-['Baloo_2',var(--font-display),sans-serif] text-[23px] leading-[1.1] font-extrabold">{course.title}</h3>

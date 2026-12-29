@@ -3,9 +3,7 @@ import "@/shared/styles/globals.css";
 import { ContactWidget } from "@/shared/components/ContactWidget";
 
 export const metadata: Metadata = {
-  title: "THỌ NGÔ ĐÀO TẠO LÁI XE",
-  description:
-    "Đào tạo lái xe ô tô, mô tô hạng A1, A, B số tự động, B số sàn và C1 tại phường Phước Thắng, Vũng Tàu. Xem khóa học và học phí.",
+  title: "Thọ Ngô Đào Tạo Lái Xe",
   icons: {
     icon: { url: "/logo.png", type: "image/png" },
     apple: "/logo.png",

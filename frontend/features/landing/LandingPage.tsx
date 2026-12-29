@@ -16,7 +16,7 @@ export function LandingPage({ courses }: { courses: Course[] }) {
         <LandingHeroSection />
         <FeaturedCoursesSection courses={courses} />
         <ScrollReveal>
-          <AboutGallerySection showAboutLink />
+          <AboutGallerySection showAboutLink featureTeacher />
         </ScrollReveal>
         <ScrollReveal>
           <TuitionPreview />

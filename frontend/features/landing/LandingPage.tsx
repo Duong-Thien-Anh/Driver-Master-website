@@ -5,8 +5,10 @@ import { SiteFooter } from "./components/SiteFooter";
 import { LogoIntroOverlay } from "@/shared/components/LogoIntroOverlay";
 import { ScrollReveal } from "@/shared/components/ScrollReveal";
 import { LandingHeroSection } from "./sections/LandingHeroSection";
+import { SloganSection } from "./sections/SloganSection";
 import { FeaturedCoursesSection } from "./sections/FeaturedCoursesSection";
 import { AboutGallerySection } from "@/features/about/sections/AboutGallerySection";
+import { WorkplaceSection } from "@/features/about/sections/WorkplaceSection";
 
 export function LandingPage({ courses }: { courses: Course[] }) {
   return (
@@ -14,10 +16,12 @@ export function LandingPage({ courses }: { courses: Course[] }) {
       <LogoIntroOverlay />
       <main>
         <LandingHeroSection />
+        <SloganSection />
         <FeaturedCoursesSection courses={courses} />
         <ScrollReveal>
           <AboutGallerySection showAboutLink featureTeacher />
         </ScrollReveal>
+        <WorkplaceSection />
         <ScrollReveal>
           <TuitionPreview />
         </ScrollReveal>

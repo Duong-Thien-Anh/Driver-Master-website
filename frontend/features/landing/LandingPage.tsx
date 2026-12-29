@@ -6,6 +6,7 @@ import { LogoIntroOverlay } from "@/shared/components/LogoIntroOverlay";
 import { ScrollReveal } from "@/shared/components/ScrollReveal";
 import { LandingHeroSection } from "./sections/LandingHeroSection";
 import { FeaturedCoursesSection } from "./sections/FeaturedCoursesSection";
+import { AboutGallerySection } from "@/features/about/sections/AboutGallerySection";
 
 export function LandingPage({ courses }: { courses: Course[] }) {
   return (
@@ -14,6 +15,9 @@ export function LandingPage({ courses }: { courses: Course[] }) {
       <main>
         <LandingHeroSection />
         <FeaturedCoursesSection courses={courses} />
+        <ScrollReveal>
+          <AboutGallerySection showAboutLink />
+        </ScrollReveal>
         <ScrollReveal>
           <TuitionPreview />
         </ScrollReveal>

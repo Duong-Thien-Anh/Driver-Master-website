@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useLanguage } from "@/shared/i18n/LanguageProvider";
 
 const mainLinks = [
   { href: "/", label: "Trang chủ" },
@@ -20,6 +21,7 @@ const exploreLinks = [
 
 export function SiteHeader() {
   const menu = useRef<HTMLDialogElement>(null);
+  const { language, setLanguage } = useLanguage();
 
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 64rem)");
@@ -87,6 +89,10 @@ export function SiteHeader() {
         </details>
         <Link className="hidden min-h-11 items-center hover:text-[#1d5fe0] 2xl:inline-flex" href="/hoc-phi#tu-van">Tư vấn</Link>
       </nav>
+      <button type="button" aria-label={language === "vi" ? "Switch to English" : "Switch to Vietnamese"} title={language === "vi" ? "English" : "Tiếng Việt"} onClick={() => setLanguage(language === "vi" ? "en" : "vi")} className="ml-auto inline-flex min-h-11 shrink-0 items-center gap-1 rounded-xl border-2 border-[#14284b] bg-white px-2.5 font-sans text-xs font-extrabold text-[#14284b] shadow-[2px_3px_0_#14284b] hover:bg-[#cfe8ff] focus-visible:outline-[3px] focus-visible:outline-[#1d5fe0] lg:ml-0">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 4 6 4 9s-1 6-4 9M12 3c-3 3-4 6-4 9s1 6 4 9"/></svg>
+        {language === "vi" ? "EN" : "VI"}
+      </button>
     </header>
   );
 }

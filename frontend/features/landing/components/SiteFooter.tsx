@@ -22,7 +22,7 @@ export function SiteFooter() {
         <div className="mt-4 flex flex-col items-center gap-2 text-center font-sans text-[10px] leading-relaxed font-bold tracking-[.1em] uppercase text-[#4f6285] sm:mt-6 sm:flex-row sm:justify-between sm:text-left">
           <a className="inline-flex min-h-11 items-center hover:underline" href="#vi-tri">Thầy {instructor} · Xem bản đồ</a>
           <p className="text-sm text-neutral-500 normal-case">
-            © 2026 Lộ Trình · Bản quyền giao diện thuộc về devloper{" "}
+            © 2026 · Designed & Developed by{" "}
             <a href="https://wuan-dev.vercel.app/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-neutral-900">Wuan</a>
           </p>
           <a href="#" className="inline-flex min-h-11 items-center gap-2 text-[#14284b] transition-colors hover:text-[#1d5fe0]">

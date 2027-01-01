@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { translations } from "./translations";
+import { localizedHref } from "./routes";
 
 export type Language = "vi" | "en";
 
@@ -60,13 +61,16 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguage] = useState<Language>("vi");
 
   useEffect(() => {
-    const stored = window.localStorage.getItem("site-language");
-    if (stored === "en") queueMicrotask(() => setLanguage("en"));
+    const { pathname, search, hash } = window.location;
+    const locale = pathname === "/en" || pathname.startsWith("/en/") ? "en" : "vi";
+    const current = pathname + search + hash;
+    const canonical = localizedHref(current, locale);
+    if (canonical !== current) window.history.replaceState(window.history.state, "", canonical);
+    if (locale === "en") queueMicrotask(() => setLanguage("en"));
   }, []);
 
   useEffect(() => {
     document.documentElement.lang = language;
-    window.localStorage.setItem("site-language", language);
     localize(document.head, language);
     localize(document.body, language);
     const observer = new MutationObserver((records) => {
@@ -96,7 +100,10 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     return () => observer.disconnect();
   }, [language]);
 
-  const value = useMemo(() => ({ language, setLanguage }), [language]);
+  const value = useMemo(() => ({ language, setLanguage: (next: Language) => {
+    const { pathname, search, hash } = window.location;
+    window.location.assign(localizedHref(pathname + search + hash, next));
+  } }), [language]);
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
 

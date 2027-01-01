@@ -2,7 +2,8 @@ import Link from "next/link";
 
 export function AboutInformationSection() {
   return (
-    <section className="grid grid-cols-2 gap-5 max-[760px]:grid-cols-1 max-[760px]:gap-[14px]" id="thong-tin" aria-label="Thông tin về trung tâm">
+    <section className="relative grid grid-cols-2 gap-5 max-[760px]:grid-cols-1 max-[760px]:gap-[14px]" id="thong-tin" aria-label="Thông tin về trung tâm">
+      <span id="information" aria-hidden="true" className="absolute top-0" />
       <article className="rounded-[21px] border-[2.5px] border-[#14284b] bg-[#bdebd0] p-[22px] shadow-[5px_6px_0_#14284b] max-[760px]:p-[17px]">
         <span className="grid size-11 place-items-center rounded-[14px] border-[2.5px] border-[#14284b] bg-[#ffc93c] shadow-[2px_3px_0_#14284b] font-['Baloo_2',var(--font-display),sans-serif] text-[19px] font-extrabold">01</span>
         <h2 className="my-3 font-['Baloo_2',var(--font-display),sans-serif] text-[22px] leading-[1.1] font-extrabold">Học từ nền tảng</h2>
